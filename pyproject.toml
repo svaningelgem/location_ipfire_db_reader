@@ -6,6 +6,7 @@ authors = [{ name = "Steven Van Ingelgem", email = "steven@vaningelgem.be" }]
 requires-python = ">=3.10"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
