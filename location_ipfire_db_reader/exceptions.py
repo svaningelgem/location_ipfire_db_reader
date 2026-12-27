@@ -6,7 +6,8 @@ __all__ = ["IPAddressError", "LocationIPFireDBReaderException", "UnknownASNName"
 class LocationIPFireDBReaderException(Exception): ...
 
 
-@dataclass(frozen=True)
+# Not frozen: Python sets `__traceback__` on an exception that leaves a context manager.
+@dataclass(unsafe_hash=True)
 class UnknownASNName(LocationIPFireDBReaderException):
     asn: int
 
@@ -14,7 +15,7 @@ class UnknownASNName(LocationIPFireDBReaderException):
         return f"Cannot find the name for the ASN with id {self.asn}"
 
 
-@dataclass(frozen=True)
+@dataclass(unsafe_hash=True)
 class IPAddressError(LocationIPFireDBReaderException):
     ip: str
 
